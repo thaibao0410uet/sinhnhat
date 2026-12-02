@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật! 🎂🎉</title>
+    <!-- Tải Tailwind CSS để hỗ trợ bố cục responsive hiện đại -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt đẹp mắt -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Thiết lập phông chữ và biến màu sắc chủ đạo */
+        :root {
+            --primary: #ff477e;
+            --secondary: #ff85a1;
+            --accent: #fbb1bd;
+            --gold: #ffd166;
+            --bg-gradient: linear-gradient(135deg, #1a0b2e 0%, #3b185f 50%, #a12568 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Canvas hiệu ứng nền (Pháo giấy & Pháo hoa) */
+        #effectsCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Khu vực chứa bóng bay */
+        #balloonsContainer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        /* Kiểu dáng bóng bay */
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 55px;
+            height: 68px;
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            animation: floatUp linear forwards;
+            box-shadow: inset -8px -8px 15px rgba(0,0,0,0.2), inset 8px 8px 15px rgba(255,255,255,0.4);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .balloon:active {
+            transform: scale(1.2);
+        }
+
+        /* Dây bóng bay */
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            width: 2px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateX(-50%);
+        }
+
+        /* Nút thắt bóng bay */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid inherit;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(-55vh) rotate(6deg);
+            }
+            100% {
+                transform: translateY(-120vh) rotate(-6deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Hiệu ứng kính mờ (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        /* --- THIẾT KẾ BÁNH SINH NHẬT CSS --- */
+        .cake-stage {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+        }
+
+        .plate {
+            width: 240px;
+            height: 16px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cake-bottom {
+            width: 190px;
+            height: 65px;
+            background: linear-gradient(to right, #ff758f, #ff4d6d, #c9184a);
+            border-radius: 12px 12px 6px 6px;
+            position: relative;
+            margin-bottom: -6px;
+            z-index: 2;
+            box-shadow: inset 0 -10px 15px rgba(0,0,0,0.2);
+        }
+
+        .cake-top {
+            width: 145px;
+            height: 55px;
+            background: linear-gradient(to right, #ffb3c1, #ff8fa3, #ff4d6d);
+            border-radius: 12px 12px 4px 4px;
+            position: relative;
+            margin-bottom: -4px;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Lớp kem chảy trên mặt bánh */
+        .icing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background: #fff0f3;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .icing::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 8px;
+            width: 16px;
+            height: 16px;
+            background: #fff0f3;
+            border-radius: 50%;
+            box-shadow: 24px 3px 0 #fff0f3, 48px -1px 0 #fff0f3, 72px 4px 0 #fff0f3, 96px 0px 0 #fff0f3, 115px 2px 0 #fff0f3;
+        }
+
+        .cake-bottom .icing::after {
+            box-shadow: 24px 3px 0 #fff0f3, 48px -1px 0 #fff0f3, 72px 4px 0 #fff0f3, 96px 0px 0 #fff0f3, 122px 3px 0 #fff0f3, 150px -1px 0 #fff0f3;
+        }
+
+        /* Cây nến */
+        .candles-row {
+            display: flex;
+            gap: 22px;
+            margin-bottom: -2px;
+            z-index: 4;
+        }
+
+        .candle {
+            width: 12px;
+            height: 44px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ffffff,
+                #ffffff 5px,
+                #ffd166 5px,
+                #ffd166 10px
+            );
+            border-radius: 4px 4px 1px 1px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Bấc nến */
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 6px;
+            background: #333;
+        }
+
+        /* Ngọn lửa nến */
+        .flame {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #fff 10%, #ffd166 45%, #ff7b00 85%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 15px #ffd166, 0 0 30px #ff7b00, 0 0 45px #ff4d6d;
+            animation: flicker 0.15s infinite alternate;
+            transform-origin: bottom center;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            animation: none;
+        }
+
+        /* Khói khi nến tắt */
+        .smoke {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke.rising {
+            animation: smokeRise 1.5s ease-out forwards;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-30%, -45px) scale(2.8); }
+        }
+
+        /* --- THIỆP CHÚC MỪNG MỞ/ĐÓNG 3D --- */
+        .card-perspective {
+            perspective: 1200px;
+        }
+
+        .birthday-card {
+            width: 100%;
+            max-width: 440px;
+            min-height: 270px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+        .birthday-card.is-open {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff477e 0%, #ff85a1 100%);
+            border: 3px solid #ffd166;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card-back {
+            background: #fff9fb;
+            color: #3b185f;
+            transform: rotateY(180deg);
+            border: 3px solid #ff477e;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            justify-content: space-between;
+        }
+
+        /* Hiệu ứng nút bấm nổi bật */
+        .btn-glow {
+            transition: all 0.25s ease;
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 126, 0.5);
+        }
+        .btn-glow:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between py-6 px-4">
+
+    <!-- Canvas cho Pháo giấy và Pháo hoa -->
+    <canvas id="effectsCanvas"></canvas>
+
+    <!-- Container cho Bóng bay -->
+    <div id="balloonsContainer"></div>
+
+    <!-- Thanh điều khiển trên cùng -->
+    <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 z-20 mb-4">
+        <div class="flex items-center gap-2 glass-panel px-4 py-2 rounded-full">
+            <span class="text-2xl animate-bounce">🎂</span>
+            <span class="font-bold text-sm sm:text-base tracking-wide text-pink-200">TIỆC SINH NHẬT VUI VẺ</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Nút bật/tắt nhạc -->
+            <button id="musicBtn" class="btn-glow glass-panel px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold text-white hover:bg-pink-500/30">
+                <span id="musicIcon">🎵</span>
+                <span id="musicText">Bật Nhạc</span>
+            </button>
+
+            <!-- Nút bắn pháo hoa -->
+            <button id="fireworkBtn" class="btn-glow bg-gradient-to-r from-amber-400 to-orange-500 text-purple-950 px-4 py-2 rounded-full flex items-center gap-1.5 text-sm font-bold shadow-lg">
+                <span>🎆</span>
+                <span>Pháo Hoa</span>
+            </button>
+
+            <!-- Nút mở cài đặt tùy chỉnh -->
+            <button id="openCustomBtn" class="btn-glow glass-panel px-4 py-2 rounded-full flex items-center gap-1.5 text-sm font-semibold text-white hover:bg-white/20">
+                <span>✏️</span>
+                <span class="hidden sm:inline">Tùy Chỉnh</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="w-full max-w-4xl flex flex-col items-center gap-8 z-20 my-auto">
+        
+        <!-- Tiêu đề chúc mừng -->
+        <div class="text-center space-y-2">
+            <p class="uppercase tracking-widest text-xs sm:text-sm font-bold text-amber-300 drop-shadow">✨ Chúc Mừng Ngày Đặc Biệt ✨</p>
+            <h1 class="font-script text-5xl sm:text-7xl text-white drop-shadow-[0_4px_12px_rgba(255,71,126,0.8)] leading-tight">
+                Chúc Mừng Sinh Nhật
+            </h1>
+            <h2 id="displayRecipient" class="text-2xl sm:text-4xl font-bold text-amber-300 drop-shadow-md">
+                Bạn Thân Mến! 🎉
+            </h2>
+        </div>
+
+        <!-- Khu vực tương tác: Bánh sinh nhật & Thiệp -->
+        <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            
+            <!-- CỘT 1: BÁNH SINH NHẬT & THỔI NẾN -->
+            <div class="glass-panel rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
+                <div class="inline-block bg-pink-500/30 border border-pink-300/40 px-3 py-1 rounded-full text-xs font-semibold text-pink-100">
+                    Ước một điều ước thật đẹp nhé! 🌟
+                </div>
+
+                <!-- Mô hình Bánh Sinh Nhật -->
+                <div id="cakeStage" class="cake-stage" title="Bấm vào bánh để thổi tắt hoặc thắp lại nến">
+                    <div class="candles-row" id="candlesRow">
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    </div>
+                    <div class="cake-top">
+                        <div class="icing"></div>
+                    </div>
+                    <div class="cake-bottom">
+                        <div class="icing"></div>
+                    </div>
+                    <div class="plate"></div>
+                </div>
+
+                <p id="candleStatus" class="text-sm text-pink-100 font-medium">
+                    Nến đang cháy sáng! Hãy bấm nút bên dưới hoặc dùng micro để thổi tắt nến.
+                </p>
+
+                <!-- Các nút tương tác thổi nến -->
+                <div class="flex flex-wrap justify-center gap-3 w-full pt-1">
+                    <button id="blowBtn" class="btn-glow bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow-lg flex items-center gap-2">
+                        <span>💨</span>
+                        <span id="blowBtnText">Thổi Nến Ngay</span>
+                    </button>
+
+                    <button id="micBtn" class="btn-glow glass-panel text-white font-semibold px-4 py-2.5 rounded-full text-sm flex items-center gap-2 hover:bg-white/20">
+                        <span>🎙️</span>
+                        <span id="micBtnText">Thổi Qua Micro</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CỘT 2: THIỆP CHÚC MỪNG 3D -->
+            <div class="flex flex-col items-center space-y-3">
+                <div class="card-perspective w-full">
+                    <div id="birthdayCard" class="birthday-card">
+                        <!-- Mặt trước của thiệp -->
+                        <div class="card-face card-front">
+                            <div class="text-5xl mb-3 animate-pulse">🎂</div>
+                            <h3 class="font-script text-4xl text-white mb-2 drop-shadow">Gửi bạn sông mùa thu</h3>
+                            <p class="text-pink-100 text-sm mb-4">Chạm vào thiệp để mở lời chúc bất ngờ bên trong!</p>
+                            <span class="bg-white text-pink-600 font-bold text-xs px-4 py-1.5 rounded-full shadow">
+                                Mở Thiệp ✨
+                            </span>
+                        </div>
+
+                        <!-- Mặt trong của thiệp -->
+                        <div class="card-face card-back">
+                            <div class="w-full flex justify-between items-center border-b border-pink-200 pb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pink-500">Happy Birthday</span>
+                                <span class="text-lg">🎂🎈</span>
+                            </div>
+                            
+                            <div class="my-auto py-3 px-2 overflow-y-auto max-h-40">
+                                <p id="displayMessage" class="text-sm sm:text-base leading-relaxed font-medium text-gray-800 italic">
+                                    "Happy New Year, Merry Christmas, Happy New Year. Mọi điều ước của bạn hôm nay đều sẽ trở thành hiện thực!"
+                                </p>
+                            </div>
+
+                            <div class="w-full flex justify-between items-center border-t border-pink-200 pt-2 text-xs text-pink-600 font-bold">
+                                <span id="displaySender">Từ: Người bạn trân quý ❤️</span>
+                                <span class="underline">Chạm để đóng</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer đếm số điều ước / pháo hoa -->
+    <footer class="w-full max-w-4xl text-center mt-6 z-20">
+        <div class="inline-flex flex-wrap items-center justify-center gap-4 glass-panel px-5 py-2 rounded-full text-xs sm:text-sm text-pink-100">
+            <span>🎈 Bóng bay đã nổ: <strong id="popCount" class="text-amber-300">0</strong></span>
+            <span>•</span>
+            <span>🎆 Pháo hoa đã bắn: <strong id="fwCount" class="text-amber-300">0</strong></span>
+        </div>
+    </footer>
+
+    <!-- MODAL TÙY CHỈNH TÊN & LỜI CHÚC -->
+    <div id="customModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-pink-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-white">
+            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                    <span>✨</span> Tùy Chỉnh Thiệp Sinh Nhật
+                </h3>
+                <button id="closeCustomBtn" class="text-gray-400 hover:text-white text-xl font-bold px-2">&times;</button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-pink-200 mb-1">Tên người nhận chúc mừng:</label>
+                    <input type="text" id="inputRecipient" placeholder="Ví dụ: Minh Anh, Mẹ yêu, Bạn thân..." 
+                           class="w-full bg-white/10 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-pink-200 mb-1">Lời chúc sinh nhật:</label>
+                    <textarea id="inputMessage" rows="4" placeholder="Nhập lời chúc ý nghĩa của bạn..."
+                              class="w-full bg-white/10 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-pink-200 mb-1">Người gửi:</label>
+                    <input type="text" id="inputSender" placeholder="Ví dụ: Từ Hội bạn thân ❤️" 
+                           class="w-full bg-white/10 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="cancelCustomBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20">
+                    Hủy
+                </button>
+                <button id="saveCustomBtn" class="px-5 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-pink-500 to-amber-500 text-white shadow-lg">
+                    Lưu & Áp Dụng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-amber-400/60 text-white px-5 py-3 rounded-full shadow-2xl text-sm font-semibold z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        Thông báo
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. QUẢN LÝ HIỆU ỨNG CANVAS: PHÁO GIẤY (CONFETTI) & PHÁO HOA (FIREWORKS)
+         * =========================================================================
+         */
+        const canvas = document.getElementById('effectsCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const colors = ['#ff477e', '#ffd166', '#06d6a0', '#118ab2', '#ff85a1', '#c77dff', '#ffffff'];
+        let confettis = [];
+        let fireworks = [];
+        let particles = [];
+        let fireworkCount = 0;
+
+        // Khởi tạo pháo giấy rơi liên tục
+        class Confetti {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -20;
+                this.size = Math.random() * 8 + 5;
+                this.speedY = Math.random() * 2 + 1.2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 6 - 3;
+                this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += Math.sin(this.y * 0.02) + this.speedX * 0.5;
+                this.rotation += this.rotationSpeed;
+                if (this.y > height + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                if (this.shape === 'rect') {
+                    ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Tạo 90 mảnh pháo giấy
+        for (let i = 0; i < 90; i++) {
+            confettis.push(new Confetti());
+        }
+
+        // Lớp hạt nổ pháo hoa
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.018 + 0.015;
+                this.gravity = 0.08;
+            }
+            update() {
+                this.vx *= 0.96;
+                this.vy *= 0.96;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Hàm kích hoạt nổ pháo hoa tại vị trí (x, y)
+        function launchFirework(targetX, targetY) {
+            const x = targetX ?? Math.random() * (width * 0.8) + width * 0.1;
+            const y = targetY ?? Math.random() * (height * 0.45) + height * 0.1;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 55; i++) {
+                particles.push(new FireworkParticle(x, y, color));
+            }
+            fireworkCount++;
+            document.getElementById('fwCount').textContent = fireworkCount;
+            playPopSound(600, 0.08);
+        }
+
+        // Bắn chùm pháo hoa chúc mừng
+        function celebrateFireworks(bursts = 5) {
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => launchFirework(), i * 320);
+            }
+        }
+
+        // Vòng lặp vẽ Canvas
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            confettis.forEach(c => {
+                c.update();
+                c.draw();
+            });
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        /**
+         * =========================================================================
+         * 2. BÓNG BAY BAY LÊN & TƯƠNG TÁC BẤM NỔ BÓNG
+         * =========================================================================
+         */
+        const balloonsContainer = document.getElementById('balloonsContainer');
+        let poppedBalloons = 0;
+
+        function spawnBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const color = colors[Math.floor(Math.random() * (colors.length - 1))];
+            const leftPos = Math.random() * 90 + 2;
+            const duration = Math.random() * 6 + 8; // 8 - 14 giây
+            const scale = Math.random() * 0.35 + 0.8;
+
+            balloon.style.left = `${leftPos}%`;
+            balloon.style.backgroundColor = color;
+            balloon.style.borderBottomColor = color;
+            balloon.style.animationDuration = `${duration}s`;
+            balloon.style.transform = `scale(${scale})`;
+
+            // Cho phép người dùng bấm làm nổ bóng bay
+            balloon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                poppedBalloons++;
+                document.getElementById('popCount').textContent = poppedBalloons;
+                playPopSound(450, 0.06);
+                launchFirework(e.clientX, e.clientY);
+                balloon.remove();
+            });
+
+            balloonsContainer.appendChild(balloon);
+
+            setTimeout(() => {
+                if (balloon.parentNode) balloon.remove();
+            }, duration * 1000);
+        }
+
+        // Tạo bóng bay định kỳ
+        setInterval(spawnBalloon, 1400);
+        for (let i = 0; i < 5; i++) setTimeout(spawnBalloon, i * 400);
+
+        /**
+         * =========================================================================
+         * 3. ÂM THANH & GIAI ĐIỆU HAPPY BIRTHDAY (WEB AUDIO API - KHÔNG CẦN FILE NGOÀI)
+         * =========================================================================
+         */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        // Nốt nhạc Happy Birthday (Tần số Hz & Trường độ giây)
+        const happyBirthdayNotes = [
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.9 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 293.66, d: 0.5 }, { f: 261.63, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 0.9 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.15 }, { f: 523.25, d: 0.5 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.5 }, { f: 293.66, d: 0.9 },
+            { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.15 }, { f: 440.00, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 392.00, d: 0.5 }, { f: 349.23, d: 1.0 }
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq, duration) {
+            if (!isPlayingMusic) return;
+            ensureAudioContext();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle'; // Âm thanh ấm như hộp nhạc
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.22, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+        }
+
+        function playNextNote() {
+            if (!isPlayingMusic) return;
+            const note = happyBirthdayNotes[noteIndex];
+            playNote(note.f, note.d);
+            noteIndex = (noteIndex + 1) % happyBirthdayNotes.length;
+            const pause = noteIndex === 0 ? 1200 : note.d * 1000 + 80;
+            melodyTimer = setTimeout(playNextNote, pause);
+        }
+
+        function playPopSound(freq = 500, vol = 0.08) {
+            try {
+                ensureAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.13);
+            } catch (e) {}
+        }
+
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+
+        function toggleMusic() {
+            isPlayingMusic = !isPlayingMusic;
+            if (isPlayingMusic) {
+                ensureAudioContext();
+                musicIcon.textContent = '🔊';
+                musicText.textContent = 'Tắt Nhạc';
+                musicBtn.classList.add('bg-pink-500/40', 'border-pink-400');
+                playNextNote();
+            } else {
+                clearTimeout(melodyTimer);
+                musicIcon.textContent = '🎵';
+                musicText.textContent = 'Bật Nhạc';
+                musicBtn.classList.remove('bg-pink-500/40', 'border-pink-400');
+            }
+        }
+        musicBtn.addEventListener('click', toggleMusic);
+
+        /**
+         * =========================================================================
+         * 4. TƯƠNG TÁC BÁNH SINH NHẬT & THỔI NẾN (BẤM NÚT HOẶC MICROPHONE)
+         * =========================================================================
+         */
+        let candlesLit = true;
+        const flames = document.querySelectorAll('.flame');
+        const smokes = document.querySelectorAll('.smoke');
+        const blowBtn = document.getElementById('blowBtn');
+        const blowBtnText = document.getElementById('blowBtnText');
+        const candleStatus = document.getElementById('candleStatus');
+        const cakeStage = document.getElementById('cakeStage');
+
+        function blowOutCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            flames.forEach(f => f.classList.add('out'));
+            smokes.forEach(s => {
+                s.classList.remove('rising');
+                void s.offsetWidth; // Reset animation
+                s.classList.add('rising');
+            });
+
+            blowBtnText.textContent = 'Thắp Lại Nến 🔥';
+            candleStatus.innerHTML = '🎉 <strong class="text-amber-300">Tuyệt vời!</strong> Điều ước của bạn đã được gửi lên bầu trời!';
+            showToast('🎂 Chúc mừng sinh nhật! Mọi điều ước sẽ thành hiện thực!');
+            celebrateFireworks(7);
+
+            // Tự động bật nhạc nếu đang tắt
+            if (!isPlayingMusic) toggleMusic();
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            flames.forEach(f => f.classList.remove('out'));
+            blowBtnText.textContent = 'Thổi Nến Ngay';
+            candleStatus.textContent = 'Nến đang cháy sáng! Hãy ước một điều ước và thổi tắt nến nhé.';
+        }
+
+        blowBtn.addEventListener('click', () => {
+            if (candlesLit) blowOutCandles();
+            else relightCandles();
+        });
+
+        cakeStage.addEventListener('click', () => {
+            if (candlesLit) blowOutCandles();
+            else relightCandles();
+        });
+
+        // Hỗ trợ thổi tắt nến bằng Micro
+        const micBtn = document.getElementById('micBtn');
+        const micBtnText = document.getElementById('micBtnText');
+        let micActive = false;
+        let micStream = null;
+
+        micBtn.addEventListener('click', async () => {
+            if (micActive) {
+                if (micStream) micStream.getTracks().forEach(t => t.stop());
+                micActive = false;
+                micBtnText.textContent = 'Thổi Qua Micro';
+                micBtn.classList.remove('bg-emerald-500/40');
+                return;
+            }
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast('⚠️ Trình duyệt không hỗ trợ micro. Hãy dùng nút "Thổi Nến Ngay"!');
+                    return;
+                }
+
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                ensureAudioContext();
+                const source = audioCtx.createMediaStreamSource(micStream);
+                const analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                micActive = true;
+                micBtnText.textContent = 'Đang Nghe Tiếng Thổi...';
+                micBtn.classList.add('bg-emerald-500/40');
+                showToast('🎙️ Hãy thổi mạnh vào micro để tắt nến!');
+
+                function detectBlow() {
+                    if (!micActive) return;
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+                    const average = sum / dataArray.length;
+
+                    // Ngưỡng âm thanh khi thổi vào micro
+                    if (average > 52 && candlesLit) {
+                        blowOutCandles();
+                    }
+                    requestAnimationFrame(detectBlow);
+                }
+                detectBlow();
+            } catch (err) {
+                showToast('⚠️ Không thể truy cập micro. Bạn hãy bấm nút "Thổi Nến Ngay" nhé!');
+            }
+        });
+
+        /**
+         * =========================================================================
+         * 5. THIỆP CHÚC MỪNG 3D & MODAL TÙY CHỈNH TÊN / LỜI CHÚC
+         * =========================================================================
+         */
+        const birthdayCard = document.getElementById('birthdayCard');
+        birthdayCard.addEventListener('click', () => {
+            birthdayCard.classList.toggle('is-open');
+            playPopSound(700, 0.05);
+            if (birthdayCard.classList.contains('is-open')) {
+                launchFirework();
+            }
+        });
+
+        // Xử lý Modal Tùy Chỉnh
+        const customModal = document.getElementById('customModal');
+        const openCustomBtn = document.getElementById('openCustomBtn');
+        const closeCustomBtn = document.getElementById('closeCustomBtn');
+        const cancelCustomBtn = document.getElementById('cancelCustomBtn');
+        const saveCustomBtn = document.getElementById('saveCustomBtn');
+
+        const displayRecipient = document.getElementById('displayRecipient');
+        const displayMessage = document.getElementById('displayMessage');
+        const displaySender = document.getElementById('displaySender');
+
+        const inputRecipient = document.getElementById('inputRecipient');
+        const inputMessage = document.getElementById('inputMessage');
+        const inputSender = document.getElementById('inputSender');
+
+        function openModal() {
+            inputRecipient.value = displayRecipient.textContent.replace(' 🎉', '');
+            inputMessage.value = displayMessage.textContent.replace(/^"|"$/g, '');
+            inputSender.value = displaySender.textContent;
+            customModal.classList.remove('hidden');
+            customModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            customModal.classList.add('hidden');
+            customModal.classList.remove('flex');
+        }
+
+        openCustomBtn.addEventListener('click', openModal);
+        closeCustomBtn.addEventListener('click', closeModal);
+        cancelCustomBtn.addEventListener('click', closeModal);
+
+        saveCustomBtn.addEventListener('click', () => {
+            const newRecipient = inputRecipient.value.trim() || 'Bạn Thân Mến!';
+            const newMessage = inputMessage.value.trim() || 'Chúc mừng sinh nhật thật nhiều niềm vui và hạnh phúc!';
+            const newSender = inputSender.value.trim() || 'Từ: Người bạn trân quý ❤️';
+
+            displayRecipient.textContent = `${newRecipient} 🎉`;
+            displayMessage.textContent = `"${newMessage}"`;
+            displaySender.textContent = newSender;
+
+            closeModal();
+            showToast('✨ Đã cập nhật thông tin thiệp chúc mừng!');
+            celebrateFireworks(3);
+        });
+
+        // Nút bắn pháo hoa thủ công
+        document.getElementById('fireworkBtn').addEventListener('click', () => {
+            celebrateFireworks(4);
+        });
+
+        // Hàm hiển thị thông báo Toast mượt mà
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3500);
+        }
+
+        // Bắn 2 quả pháo hoa chào mừng khi vừa mở trang
+        window.addEventListener('load', () => {
+            setTimeout(() => celebrateFireworks(2), 600);
+        });
+    </script>
+</body>
+</html>
